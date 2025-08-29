@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Account — Axumite Solutions</title>
+  <meta name="description" content="Manage your Axumite Solutions profile and requests." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: Inter, sans-serif; }
+    .accent { background-image: linear-gradient(90deg, #06b6d4, #a78bfa, #ec4899); -webkit-background-clip:text; background-clip:text; color:transparent }
+    .card { border:1px solid #e2e8f0; border-radius:12px; padding:16px }
+    .muted { color:#475569 }
+    .btn { display:inline-block; padding:10px 14px; border-radius:10px; font-weight:700 }
+    .btn-ghost { border:1px solid #e2e8f0 }
+  </style>
+</head>
+<body class="bg-white text-slate-900">
+  <header class="sticky top-0 z-40 backdrop-blur bg-white/80 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-16">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="font-extrabold text-lg">Axumite <span class="accent">Solutions</span></a>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-700">
+        <a href="index.html">Home</a>
+        <a href="#" id="signOut" class="btn-ghost px-3 py-2 rounded-lg">Sign Out</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-12">
+    <h1 class="text-3xl font-extrabold">My Account</h1>
+    <p class="muted mt-1">Manage your profile and recent requests.</p>
+
+    <section class="card mt-6">
+      <h2 class="font-semibold mb-2">Profile</h2>
+      <div id="profile" class="text-sm"></div>
+    </section>
+
+    <section class="card mt-6">
+      <h2 class="font-semibold mb-2">Recent Requests</h2>
+      <ul class="list-disc pl-5 text-sm muted">
+        <li>Quote — Cameras & Video (submitted)</li>
+        <li>Service — Installation (submitted)</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem('ns_user') || 'null');
+    if (!user) {{ window.location.href = 'auth_signin.html'; }}
+    const prof = document.getElementById('profile');
+    if (prof && user) {{
+      prof.innerHTML = `<div><strong>Email:</strong> ${user.email || ''}</div>
+                        <div><strong>Company:</strong> ${user.company || ''}</div>`;
+    }}
+    const signOut = document.getElementById('signOut');
+    if (signOut) {{
+      signOut.addEventListener('click', function(e) {{
+        e.preventDefault();
+        localStorage.removeItem('ns_user');
+        window.location.href = 'index.html';
+      }});
+    }}
+  </script>
+</body>
+</html>

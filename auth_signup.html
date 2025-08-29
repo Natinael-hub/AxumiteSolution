@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Create Account — Axumite Solutions</title>
+  <meta name="description" content="Create your Axumite Solutions account to request quotes and checkout." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: Inter, sans-serif; }
+    .accent { background-image: linear-gradient(90deg, #06b6d4, #a78bfa, #ec4899); -webkit-background-clip:text; background-clip:text; color:transparent }
+    .menu { visibility:hidden; opacity:0; transform:translateY(4px); transition: all .16s ease; pointer-events:none; }
+    .group:hover .menu, .group:focus-within .menu { visibility:visible; opacity:1; transform:translateY(0); pointer-events:auto; }
+    .card { border:1px solid #e2e8f0; border-radius:12px; padding:16px }
+    .muted { color:#475569 }
+    .btn { display:inline-block; padding:10px 14px; border-radius:10px; font-weight:700 }
+    .btn-primary { background:#06b6d4; color:white }
+    .btn-ghost { border:1px solid #e2e8f0 }
+    input, select, textarea { border:1px solid #e2e8f0; border-radius:10px; padding:10px; width:100% }
+  </style>
+</head>
+<body class="bg-white text-slate-900">
+  <header class="sticky top-0 z-40 backdrop-blur bg-white/80 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-16">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="font-extrabold text-lg">Axumite <span class="accent">Solutions</span></a>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-700">
+        <div class="relative group">
+          <button class="inline-flex items-center gap-1 py-2">Products ▼</button>
+          <div class="menu absolute left-0 mt-2 w-[620px] bg-white border rounded-xl shadow-xl p-3">
+            <div class="grid grid-cols-2 gap-2">
+              <a href="product_cameras.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Cameras & Video</a>
+              <a href="product_nvrs.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">NVRs & VMS</a>
+              <a href="product_access.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Access Control</a>
+              <a href="product_switches.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Networking & Power</a>
+              <a href="product_iot.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">IoT & Smart Systems</a>
+              <a href="product_audio.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Audio/PA & Displays</a>
+            </div>
+          </div>
+        </div>
+        <div class="relative group">
+          <button class="inline-flex items-center gap-1 py-2">Services ▼</button>
+          <div class="menu absolute left-0 mt-2 w-56 bg-white border rounded-xl shadow-xl p-2">
+            <a href="service_installation.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Installation</a>
+            <a href="service_it.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">IT Consulting</a>
+            <a href="service_support.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Maintenance & Support</a>
+            <a href="service_training.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Training & Certification</a>
+          </div>
+        </div>
+        <a href="auth_signin.html">Sign In</a>
+        <a href="auth_signup.html" class="btn-ghost px-3 py-2 rounded-lg">Create Account</a>
+        <a href="account.html">My Account</a>
+      </nav>
+    </div>
+  </header>
+  <main class="max-w-md mx-auto px-4 py-12">
+    <h1 class="text-3xl font-extrabold">Create Account</h1>
+    <p class="muted mt-1">Create a distributor account to request quotes and checkout.</p>
+
+    <form id="signupForm" class="card mt-6 space-y-3">
+      <input type="text" id="company" placeholder="Company" required>
+      <input type="email" id="email" placeholder="Work Email" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button class="btn btn-primary w-full" type="submit">Create Account</button>
+      <p class="text-sm">Already have an account? <a class="text-cyan-600" href="auth_signin.html">Sign in</a>.</p>
+    </form>
+  </main>
+  <script>
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const company = document.getElementById('company').value;
+      const email = document.getElementById('email').value;
+      localStorage.setItem('ns_user', JSON.stringify({ company, email }));
+      window.location.href = 'account.html';
+    });
+  </script>
+</body>
+</html>

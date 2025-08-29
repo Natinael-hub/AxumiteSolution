@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cart — Axumite Solutions</title>
+  <meta name="description" content="Your cart for quote/checkout." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: Inter, sans-serif; }
+    .accent { background-image: linear-gradient(90deg, #06b6d4, #a78bfa, #ec4899); -webkit-background-clip:text; background-clip:text; color:transparent }
+    .btn { display:inline-block; padding:10px 14px; border-radius:10px; font-weight:700 }
+    .btn-primary { background:#06b6d4; color:#fff }
+    .btn-ghost { border:1px solid #e2e8f0 }
+    input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type=number] { -moz-appearance: textfield; }
+  </style>
+</head>
+<body class="bg-white text-slate-900">
+  <header class="sticky top-0 z-40 backdrop-blur bg-white/80 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-16">
+      <a href="index.html" class="font-extrabold text-lg">Axumite <span class="accent">Solutions</span></a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-700">
+        <a href="auth_signin.html">Sign In</a>
+        <a href="auth_signup.html" class="btn-ghost px-3 py-2 rounded-lg">Create Account</a>
+        <a href="account.html">My Account</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-10">
+    <h1 class="text-3xl font-extrabold">Your Cart</h1>
+    <p class="text-slate-600 mt-1">Review items before proceeding to checkout.</p>
+
+    <div id="empty" class="mt-8 hidden border rounded-xl p-6 text-slate-600">
+      Your cart is empty. <a class="text-cyan-600" href="product_cameras.html">Browse products</a>.
+    </div>
+
+    <div id="cartWrap" class="mt-6 hidden">
+      <div class="overflow-x-auto border rounded-xl">
+        <table class="min-w-full text-sm">
+          <thead class="bg-slate-50 border-b">
+            <tr>
+              <th class="text-left p-3">Item</th>
+              <th class="text-right p-3">Price</th>
+              <th class="text-center p-3">Qty</th>
+              <th class="text-right p-3">Total</th>
+              <th class="p-3"></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+
+      <div class="mt-4 flex items-center justify-between">
+        <button id="clear" class="btn btn-ghost rounded-lg">Clear Cart</button>
+        <div class="text-right">
+          <div class="text-slate-600 text-sm">Subtotal</div>
+          <div id="subtotal" class="text-2xl font-extrabold">$0.00</div>
+          <button id="checkoutBtn" class="btn btn-primary mt-3 rounded-lg">Proceed to Checkout</button>
+          <div id="signinHint" class="text-xs text-amber-600 mt-1 hidden">Please sign in to checkout.</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function money(n) { return '$' + (Number(n||0)).toFixed(2); }
+
+    function getCart() {
+      try { return JSON.parse(localStorage.getItem('ns_cart')||'[]'); }
+      catch { return []; }
+    }
+    function setCart(arr) {
+      localStorage.setItem('ns_cart', JSON.stringify(arr));
+    }
+
+    // Optional: allow adding via URL, e.g., cart.html?add=4K%20Dome&price=399
+    const params = new URLSearchParams(location.search);
+    if (params.get('add')) {
+      const name = params.get('add');
+      const price = parseFloat(params.get('price')||0);
+      const cart = getCart();
+      const existing = cart.find(i => i.name === name && i.price === price);
+      if (existing) existing.qty += 1; else cart.push({name, price, qty:1});
+      setCart(cart);
+      history.replaceState(null, '', 'cart.html');
+    }
+
+    const user = JSON.parse(localStorage.getItem('ns_user') || 'null');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    const signinHint = document.getElementById('signinHint');
+
+    function render() {
+      const cart = getCart();
+      const empty = document.getElementById('empty');
+      const wrap = document.getElementById('cartWrap');
+      const rows = document.getElementById('rows');
+      rows.innerHTML = '';
+      if (!cart.length) {
+        empty.classList.remove('hidden');
+        wrap.classList.add('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      wrap.classList.remove('hidden');
+      let subtotal = 0;
+      cart.forEach((item, idx) => {
+        const line = item.price * item.qty;
+        subtotal += line;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="p-3 font-semibold">${item.name}</td>
+          <td class="p-3 text-right">${money(item.price)}</td>
+          <td class="p-3 text-center">
+            <input type="number" min="1" value="${item.qty}" data-idx="${idx}" class="w-20 border rounded p-2 text-center qty">
+          </td>
+          <td class="p-3 text-right">${money(line)}</td>
+          <td class="p-3 text-right"><button data-idx="${idx}" class="text-rose-600 remove">Remove</button></td>`;
+        rows.appendChild(tr);
+      });
+      document.getElementById('subtotal').textContent = money(subtotal);
+
+      document.querySelectorAll('.qty').forEach(inp => {
+        inp.addEventListener('change', e => {
+          const idx = Number(e.target.getAttribute('data-idx'));
+          const cart = getCart();
+          const v = Math.max(1, Number(e.target.value||1));
+          cart[idx].qty = v;
+          setCart(cart);
+          render();
+        });
+      });
+      document.querySelectorAll('.remove').forEach(btn => {
+        btn.addEventListener('click', e => {
+          const idx = Number(e.target.getAttribute('data-idx'));
+          const cart = getCart();
+          cart.splice(idx,1);
+          setCart(cart);
+          render();
+        });
+      });
+    }
+
+    document.getElementById('clear').addEventListener('click', () => { setCart([]); render(); });
+
+    checkoutBtn.addEventListener('click', () => {
+      const cart = getCart();
+      if (!cart.length) return;
+      if (!user) {
+        signinHint.classList.remove('hidden');
+        return;
+      }
+      window.location.href = 'checkout.html';
+    });
+
+    // If not signed in, disable styling feedback only
+    if (!user) { signinHint.classList.remove('hidden'); }
+
+    render();
+  </script>
+</body>
+</html>

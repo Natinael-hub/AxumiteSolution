@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head>
+  <title>Manufacturers — Axumite Solutions</title>
+  <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXX');
+</script>
+<style>
+  body { font-family: Inter, sans-serif; }
+  .accent { background-image: linear-gradient(90deg, #06b6d4, #a78bfa, #ec4899); -webkit-background-clip:text; background-clip:text; color:transparent }
+  .menu { visibility:hidden; opacity:0; transform:translateY(4px); transition: all .16s ease; pointer-events:none; }
+  .group:hover .menu, .group:focus-within .menu { visibility:visible; opacity:1; transform:translateY(0); pointer-events:auto; }
+</style>
+
+</head>
+<body class="bg-white text-slate-900">
+  <header class="sticky top-0 z-40 backdrop-blur bg-white/80 border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-16">
+    <a href="index.html" class="font-extrabold text-lg">Axumite <span class="accent">Solutions</span></a>
+    <nav class="hidden md:flex items-center gap-6 text-sm text-slate-700">
+      <div class="relative group">
+        <button class="inline-flex items-center gap-1 py-2">Products ▼</button>
+        <div class="menu absolute left-0 mt-2 w-[620px] bg-white border rounded-xl shadow-xl p-3">
+          <div class="grid grid-cols-2 gap-2">
+            <a href="product_cameras.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Cameras & Video</a>
+            <a href="product_nvrs.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">NVRs & VMS</a>
+            <a href="product_access.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Access Control</a>
+            <a href="product_switches.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Networking & Power</a>
+            <a href="product_iot.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">IoT & Smart Systems</a>
+            <a href="product_audio.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Audio/PA & Displays</a>
+          </div>
+        </div>
+      </div>
+      <div class="relative group">
+        <button class="inline-flex items-center gap-1 py-2">Services ▼</button>
+        <div class="menu absolute left-0 mt-2 w-56 bg-white border rounded-xl shadow-xl p-2">
+          <a href="service_installation.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Installation</a>
+          <a href="service_it.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">IT Consulting</a>
+          <a href="service_support.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Maintenance & Support</a>
+          <a href="service_training.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Training & Certification</a>
+        </div>
+      </div>
+      <a href="auth_signin.html">Sign In</a>
+      <a href="auth_signup.html" class="px-3 py-2 rounded-lg border">Create Account</a>
+      <a href="account.html">My Account</a>
+      <a href="cart.html">Cart</a>
+    </nav>
+  </div>
+</header>
+
+  <main class="max-w-7xl mx-auto px-4 py-10">
+    <h1 class="text-3xl font-extrabold">Manufacturing Partners</h1>
+    <p class="text-slate-600 mt-2 max-w-3xl">We support multiple ecosystems to fit budget, compliance, and performance needs. Brand availability depends on authorization status and project scope.</p>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mt-6">
+      <div class="p-4 border rounded-lg">Axis Communications</div>
+      <div class="p-4 border rounded-lg">Hanwha Vision</div>
+      <div class="p-4 border rounded-lg">Hikvision (Private Projects)</div>
+      <div class="p-4 border rounded-lg">Dahua (Private Projects)</div>
+      <div class="p-4 border rounded-lg">HID / WaveLynx</div>
+      <div class="p-4 border rounded-lg">Altronix</div>
+    </div>
+    <div class="mt-8 text-sm text-slate-600">Looking for a specific brand? <a class="text-cyan-600" href="contact.html">Contact us</a> for availability.</div>
+  </main>
+  <footer class="border-t border-slate-200 mt-12">
+  <div class="max-w-7xl mx-auto px-4 py-8 text-sm text-slate-600">
+    © <script>document.write(new Date().getFullYear())</script> Axumite Solutions
+  </div>
+</footer>
+</body></html>
